@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Your Tasks</title>
+  <style>
+    body{margin:0;font-family:"Segoe UI";background:linear-gradient(135deg,#667eea,#764ba2);
+      height:100vh;display:flex;justify-content:center;align-items:center;}
+    .card{background:white;padding:30px 35px;border-radius:15px;width:420px;
+      box-shadow:0 20px 40px rgba(0,0,0,.25);text-align:center;}
+    table{width:100%;border-collapse:collapse;margin-top:15px;}
+    th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left;}
+    th{background:#f2f2f2;}
+    a{display:inline-block;margin-top:12px;color:#667eea;text-decoration:none;}
+  </style>
+</head>
+<body>
+<div class="card">
+  <h2>Your Tasks</h2>
+  <table>
+    <tr>
+      <th>Task</th>
+      <th>Action</th>
+    </tr>
+    <tr th:each="task : ${tasks}">
+      <td th:text="${task.taskName}"></td>
+      <td><a th:href="@{/tasks/delete/{id}(id=${task.id})}">Delete</a></td>
+    </tr>
+  </table>
+  <a th:href="@{/tasks/add}">Add New Task</a> |
+  <a th:href="@{/dashboard}">Back</a>
+</div>
+</body>
+</html>
